@@ -1,0 +1,15 @@
+{
+  "name": "authenticator-autofill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Extension Chrome qui remplit automatiquement les codes 2FA importés depuis Google Authenticator.",
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs",
+    "test:e2e": "node tests/e2e.cjs",
+    "package": "cd extension && zip -qr ../authenticator-autofill.zip . -x '.*'"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0",
+    "qrcode": "^1.5.4"
+  }
+}

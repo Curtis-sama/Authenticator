@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Authenticator Autofill</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="row">
+    <img src="icons/icon48.png" alt="" width="22" height="22">
+    <h1 class="grow">Authenticator Autofill</h1>
+    <button id="lockBtn" class="link" hidden title="Verrouiller">🔒 Verrouiller</button>
+  </header>
+
+  <!-- Première utilisation -->
+  <section id="setupView" class="pad stack" hidden>
+    <h2>Créer ton coffre</h2>
+    <p class="muted">Tes clés 2FA seront chiffrées avec ce mot de passe maître. Il n'est enregistré nulle part : si tu l'oublies, il faudra tout réimporter.</p>
+    <form id="setupForm" class="stack">
+      <input type="password" id="setupPw" placeholder="Mot de passe maître (8 caractères min.)" autocomplete="new-password" required minlength="8">
+      <input type="password" id="setupPw2" placeholder="Confirme le mot de passe" autocomplete="new-password" required>
+      <div class="error" id="setupErr"></div>
+      <button class="primary" type="submit">Créer le coffre</button>
+    </form>
+  </section>
+
+  <!-- Verrouillé -->
+  <section id="lockedView" class="pad stack" hidden>
+    <h2>Coffre verrouillé</h2>
+    <form id="unlockForm" class="stack">
+      <input type="password" id="unlockPw" placeholder="Mot de passe maître" autocomplete="current-password" required autofocus>
+      <div class="error" id="unlockErr"></div>
+      <button class="primary" type="submit">Déverrouiller</button>
+    </form>
+    <button id="resetBtn" class="link danger">Mot de passe oublié ? Réinitialiser le coffre</button>
+  </section>
+
+  <!-- Déverrouillé -->
+  <section id="mainView" hidden>
+    <div class="pad row wrap actions">
+      <button id="importBtn" class="primary">Importer depuis Google Authenticator</button>
+      <button id="scanTabBtn" title="Lit le QR code affiché sur la page ouverte (ex : activation 2FA de GitHub)">Scanner le QR de cette page</button>
+      <button id="manualBtn">Ajouter à la main</button>
+    </div>
+    <div class="pad" id="scanMsg" hidden></div>
+
+    <form id="manualForm" class="pad stack card" hidden>
+      <h2>Nouveau compte</h2>
+      <label for="mIssuer">Service</label>
+      <input type="text" id="mIssuer" placeholder="ex : GitHub" required>
+      <label for="mLabel">Compte (facultatif)</label>
+      <input type="text" id="mLabel" placeholder="ex : moi@exemple.com">
+      <label for="mSecret">Clé secrète ou lien otpauth://</label>
+      <input type="text" id="mSecret" placeholder="JBSW Y3DP EHPK 3PXP" required autocomplete="off" spellcheck="false">
+      <label for="mDomains">Sites où remplir le code (séparés par des virgules)</label>
+      <input type="text" id="mDomains" placeholder="github.com">
+      <div class="error" id="manualErr"></div>
+      <div class="row"><button type="submit" class="primary">Ajouter</button><button type="button" id="manualCancel">Annuler</button></div>
+    </form>
+
+    <input type="search" id="search" class="search" placeholder="Rechercher…" hidden>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="pad muted" hidden>Aucun compte pour l'instant. Commence par « Importer depuis Google Authenticator ».</p>
+
+    <footer class="pad row muted">
+      <label for="autoLock" class="grow" style="margin:0">Verrouillage auto. après</label>
+      <select id="autoLock" style="width:auto">
+        <option value="15">15 min</option>
+        <option value="60">1 heure</option>
+        <option value="240">4 heures</option>
+        <option value="480">8 heures</option>
+        <option value="0">fermeture de Chrome</option>
+      </select>
+    </footer>
+  </section>
+
+  <template id="itemTpl">
+    <li class="item">
+      <div class="row">
+        <div class="grow info">
+          <div class="issuer"></div>
+          <div class="label muted"></div>
+        </div>
+        <button class="code" title="Cliquer pour copier"></button>
+        <svg class="ring" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" class="ring-bg"></circle>
+          <circle cx="10" cy="10" r="8" class="ring-fg"></circle>
+        </svg>
+      </div>
+      <div class="row domains-row">
+        <span class="domains muted grow"></span>
+        <button class="link edit">Modifier</button>
+      </div>
+      <form class="edit-form stack" hidden>
+        <label>Service</label><input type="text" class="e-issuer">
+        <label>Compte</label><input type="text" class="e-label">
+        <label>Sites (séparés par des virgules)</label><input type="text" class="e-domains" placeholder="github.com">
+        <div class="row"><button type="submit" class="primary">Enregistrer</button><button type="button" class="e-cancel">Annuler</button><span class="grow"></span><button type="button" class="danger e-delete">Supprimer</button></div>
+      </form>
+    </li>
+  </template>
+
+  <script src="vendor/jsQR.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

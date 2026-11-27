@@ -1,0 +1,30 @@
+body { background: var(--surface); }
+main { max-width: 760px; margin: 0 auto; padding: 28px 16px 60px; }
+h1 { font-size: 22px; margin-bottom: 18px; }
+.panel { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+.steps ol { margin: 0 0 10px; padding-left: 20px; }
+.steps li { margin-bottom: 4px; }
+.tabs { margin-bottom: 14px; gap: 6px; flex-wrap: wrap; }
+.tab.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.video-wrap { position: relative; background: #000; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; max-width: 480px; margin-bottom: 10px; }
+video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-placeholder { position: absolute; inset: 0; display: grid; place-items: center; background: var(--surface); }
+.drop { display: grid; place-items: center; text-align: center; min-height: 140px; border: 2px dashed var(--border); border-radius: 10px; color: var(--muted); padding: 16px; cursor: pointer; margin: 0 0 10px; font-size: 14px; }
+.drop.over { border-color: var(--accent); color: var(--accent); }
+kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+.status { margin-top: 10px; min-height: 1.4em; }
+.status.error { color: var(--danger); }
+.status.success { color: var(--ok); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 4px 6px; }
+td { padding: 6px; border-top: 1px solid var(--border); vertical-align: middle; }
+td input[type="text"] { padding: 6px 8px; }
+td.issuer { font-weight: 600; }
+td.lbl { color: var(--muted); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 560px) {
+  thead { display: none; }
+  tr { display: grid; grid-template-columns: 28px 1fr; padding: 8px 0; border-top: 1px solid var(--border); }
+  td { border: 0; padding: 2px 4px; }
+  td.dom { grid-column: 2; }
+  td.lbl { grid-column: 2; max-width: none; }
+}

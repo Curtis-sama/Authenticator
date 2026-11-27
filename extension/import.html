@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Importer depuis Google Authenticator</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="import.css">
+</head>
+<body>
+  <main>
+    <h1>Importer depuis Google Authenticator</h1>
+
+    <div id="lockedMsg" class="panel" hidden>
+      <p><strong>Le coffre est verrouillé.</strong> Clique sur l'icône de l'extension en haut à droite de Chrome, déverrouille-le, puis recharge cette page.</p>
+    </div>
+
+    <div id="content">
+      <section class="panel steps">
+        <h2>1. Sur ton téléphone</h2>
+        <ol>
+          <li>Ouvre <strong>Google Authenticator</strong>.</li>
+          <li>Appuie sur le menu <strong>☰</strong> (ou les trois points) puis sur <strong>Transférer des comptes</strong> et <strong>Exporter des comptes</strong>.</li>
+          <li>Sélectionne les comptes à transférer, puis appuie sur <strong>Suivant</strong> : un QR code s'affiche.</li>
+        </ol>
+        <p class="muted">Tes comptes restent sur ton téléphone : l'export en fait seulement une copie. Si tu as beaucoup de comptes, l'app affiche plusieurs QR codes : scanne-les l'un après l'autre.</p>
+      </section>
+
+      <section class="panel">
+        <h2>2. Montre le QR code à l'ordinateur</h2>
+        <div class="tabs row" role="tablist">
+          <button role="tab" class="tab active" data-tab="cam" aria-selected="true">📷 Webcam</button>
+          <button role="tab" class="tab" data-tab="file" aria-selected="false">🖼️ Image</button>
+          <button role="tab" class="tab" data-tab="text" aria-selected="false">🔗 Lien texte</button>
+        </div>
+
+        <div data-panel="cam" class="tab-panel">
+          <p class="muted">Tiens l'écran du téléphone face à la webcam, à 15–25 cm.</p>
+          <div class="video-wrap">
+            <video id="video" playsinline muted></video>
+            <div class="video-placeholder" id="camPlaceholder">
+              <button id="camStart" class="primary">Activer la webcam</button>
+            </div>
+          </div>
+          <div class="row"><select id="camSelect" hidden></select><button id="camStop" hidden>Arrêter la webcam</button></div>
+        </div>
+
+        <div data-panel="file" class="tab-panel" hidden>
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept="image/*" multiple hidden>
+            <span>Dépose une ou plusieurs images ici, clique pour choisir, ou colle-la avec <kbd>Ctrl</kbd>+<kbd>V</kbd></span>
+          </label>
+          <p class="muted">Android bloque souvent les captures d'écran de cet écran. Dans ce cas, utilise la webcam ou prends une photo avec un autre appareil.</p>
+        </div>
+
+        <div data-panel="text" class="tab-panel" hidden>
+          <label for="uri">Colle un ou plusieurs liens <code>otpauth-migration://…</code> ou <code>otpauth://…</code> (un par ligne)</label>
+          <textarea id="uri" rows="3" spellcheck="false"></textarea>
+          <button id="uriBtn">Lire</button>
+        </div>
+
+        <p id="scanStatus" class="status muted" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" id="previewPanel" hidden>
+        <h2>3. Vérifie et importe</h2>
+        <p class="muted">Pour chaque compte, indique le site sur lequel le code doit se remplir. Pour les services connus, le site est déjà rempli.</p>
+        <table>
+          <thead><tr><th></th><th>Service</th><th>Compte</th><th>Sites (séparés par des virgules)</th></tr></thead>
+          <tbody id="preview"></tbody>
+        </table>
+        <div class="row" style="margin-top:12px">
+          <button id="importBtn" class="primary">Importer les comptes sélectionnés</button>
+          <span id="importStatus" class="grow" aria-live="polite"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="vendor/jsQR.js"></script>
+  <script type="module" src="import.js"></script>
+</body>
+</html>
