@@ -110,7 +110,7 @@ function notifyTabsUnlocked() {
 // --- Messages venant des pages web (content script) ---
 async function handleContent(msg, sender) {
   if (msg.type !== "get-code") return { status: "error" };
-  // On se fie à l'URL réelle de l'onglet fournie par Chrome, jamais à ce que dit la page.
+  // On se fie à l'URL réelle de l'onglet fournie par le navigateur, jamais à ce que dit la page.
   const host = new URL(sender.url).hostname;
   const vault = await getVault();
   if (!vault) return { status: "none" };

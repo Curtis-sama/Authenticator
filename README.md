@@ -1,6 +1,6 @@
 # Authenticator Autofill
 
-Extension Chrome qui **remplit automatiquement les codes 2FA** (les codes à 6 chiffres de Google Authenticator) dès qu'une page de connexion les demande : GitHub, Google, Microsoft, etc.
+Extension pour **Microsoft Edge** et **Google Chrome** qui **remplit automatiquement les codes 2FA** (les codes à 6 chiffres de Google Authenticator) dès qu'une page de connexion les demande : GitHub, Google, Microsoft, etc.
 
 C'est le même principe que KeePass/KeePassXC pour les codes OTP : un coffre chiffré sur ton ordinateur, avec en plus le remplissage automatique.
 
@@ -20,8 +20,20 @@ Page de connexion GitHub ──► l'extension voit un champ « code »
 
 ## Installation (5 minutes)
 
-1. Télécharge ce dépôt (bouton **Code → Download ZIP** sur GitHub) et décompresse-le.
-2. Dans Chrome, ouvre `chrome://extensions`.
+1. Télécharge ce dépôt (bouton **Code → Download ZIP** sur GitHub) et décompresse-le dans un dossier que tu ne supprimeras pas, par exemple `Documents\Authenticator`. Le navigateur charge l'extension depuis ce dossier.
+
+### Microsoft Edge
+
+2. Tape `edge://extensions` dans la barre d'adresse.
+3. Active **Mode développeur** (interrupteur en bas du menu de gauche ; sur une fenêtre étroite, ouvre d'abord le menu ☰).
+4. Clique sur **Charger l'extension décompressée** et choisis le dossier `extension`.
+5. Épingle l'icône : bouton **Extensions** 🧩 à droite de la barre d'adresse → œil 👁 « Afficher dans la barre d'outils ».
+
+Au démarrage, Edge peut afficher « Désactiver les extensions en mode développeur ». Clique sur la croix ou sur **Conserver** : c'est normal pour une extension installée à la main.
+
+### Google Chrome
+
+2. Ouvre `chrome://extensions`.
 3. Active le **Mode développeur** (interrupteur en haut à droite).
 4. Clique sur **Charger l'extension non empaquetée** et choisis le dossier `extension`.
 5. Épingle l'extension : icône puzzle 🧩 → punaise 📌 à côté de « Authenticator Autofill ».
@@ -45,6 +57,8 @@ Quand un site te montre un QR code pour activer la 2FA :
 
 Si le site affiche plutôt une clé texte (« Impossible de scanner ? »), utilise **Ajouter à la main**.
 
+> **Edge :** si le gestionnaire de mots de passe d'Edge propose aussi de remplir le champ de code, ignore-le. L'extension remplit le code d'elle-même.
+
 ## Ce que fait l'extension
 
 | Situation | Comportement |
@@ -61,8 +75,8 @@ Dans le popup, un clic sur un code le copie, et **Modifier** permet de changer l
 ## Sécurité
 
 - Les clés sont chiffrées en **AES-256-GCM**. La clé de chiffrement est dérivée du mot de passe maître (**PBKDF2-SHA256, 600 000 itérations**).
-- Une fois le coffre déverrouillé, la clé reste **uniquement en mémoire** et disparaît à la fermeture de Chrome. Le coffre se reverrouille aussi tout seul après le délai choisi (1 h par défaut).
-- Un code n'est donné qu'à une page dont le **domaine réel**, vérifié par Chrome, correspond au compte. Une page web ne peut ni lire les clés ni demander le code d'un autre site.
+- Une fois le coffre déverrouillé, la clé reste **uniquement en mémoire** et disparaît à la fermeture du navigateur. Le coffre se reverrouille aussi tout seul après le délai choisi (1 h par défaut).
+- Un code n'est donné qu'à une page dont le **domaine réel**, vérifié par le navigateur, correspond au compte. Une page web ne peut ni lire les clés ni demander le code d'un autre site.
 - La liste des sites est elle aussi chiffrée. Seule une empreinte (hash) des domaines est gardée en clair, pour savoir quand afficher « déverrouille l'extension ».
 - Aucune connexion internet : rien ne sort de ton ordinateur.
 
